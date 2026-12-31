@@ -1,0 +1,2 @@
+const V=G.V;X.shots.length=0;await G.begin('free');for(let i=0;i<200&&G.mode!=='play';i++)await X.W(250);await X.W(500);const P=G.post,mk=u=>{const m=P.mB.clone();m.fragmentShader='precision highp float;varying vec2 u;uniform float z0;void main(){vec2 d=abs(u-.5);if(d.x>.01||d.y>.02)discard;gl_FragColor=vec4(pow(z0-1.,5.)/z0*0.+sqrt(z0-1.));}';m.uniforms={z0:{value:1e-9}};return m},bad=mk();
+G.post.render=(S,c)=>{P.first(S,c);P.pass(bad,P.main);P.done(c)};for(let i=0;i<12;i++){G.fade=G.fadeTo=0;G.frame(1/30)}X.snap('one broken patch');return {sheet:X.sheet()}

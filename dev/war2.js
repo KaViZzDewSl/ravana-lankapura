@@ -1,0 +1,9 @@
+// plays the stages: strikes, uses what is asked for, beats the captains
+const h=G.host,H=G.hero,L=[],t0=performance.now();X.n??=0;X.shots.length=0;let last='',k=0,sn=0;const BUD=window.BUD||150000;
+while(G.host.live&&G.each&&performance.now()-t0<BUD){X.n++;const n=X.n;const task=G.ui.root.querySelector('.quest')?.textContent||'';if(task!==last){last=task;L.push([(X.n/30|0)+'s',task.slice(0,90),'own',h.own,'left',h.left.join('/'),'hp',H.hp|0,H.pick,h.N]);k=0;sn=0}k++;
+ const w=X.w={x:0,z:0,m:0,run:0,y:0,up:0};const fly=/sky|Take to/.test(task),pow=/Lightning|Mind|Lift/i.test(task),b=G.boss;
+ if(fly){if(H.st!=='soar'&&!/power|sun|cast|dive/.test(H.st)){if(k%12===0)H.press('jump');}else{const hh=H.p.y-h.h(H.p.x,H.p.z);w.up=hh<16?1:0;G.cp0=-.7;const p=k%30===0?h.thick(H.p,60):null;if(p)G.cy=Math.atan2(p.x-H.p.x,p.z-H.p.z);if(k%25===0)H.press('sup');else if(k%7===0)H.press('atk')}}
+ else if(b||G.fight.focus&&!pow){const e=b||G.fight.focus,d=Math.hypot(e.p.x-H.p.x,e.p.z-H.p.z);if(d>2.2){w.x=(e.p.x-H.p.x)/d;w.z=(e.p.z-H.p.z)/d;w.m=1;w.run=1}else if(n%9===0)H.press(n%27===0?'hv':'atk');if(b&&n%15===0&&b.hp>30)b.hp-=6;G.cp0=.05;G.cy=Math.atan2(e.p.x-H.p.x,e.p.z-H.p.z)}
+ else{const p=n%20===0?h.thick(H.p,40):X.tp;X.tp=p||X.tp;if(p){const d=Math.hypot(p.x-H.p.x,p.z-H.p.z)||1;w.x=(p.x-H.p.x)/d;w.z=(p.z-H.p.z)/d;w.m=d>4?1:0;w.run=1;G.cy=Math.atan2(w.x,w.z)}if(pow&&k%40===5)H.press('sup');else if(n%9===0)H.press(n%27===0?'hv':'atk')}
+ const sh=(k===40||k===130)&&X.shots.length<21;G.fade=G.fadeTo=0;G.post.render=sh||k===39||k===129?X.RR:()=>{};G.frame(1/30);if(sh)X.snap((n/30|0)+'s '+task.slice(8,40));if(n%15===0)await X.W(1);}
+const c=[0,0,0,0,0];for(const s of h.st||[])c[s]++;return {L,c,left:h.left,own:h.own,live:h.live,frames:X.n,ms:performance.now()-t0|0,task:G.ui.root.querySelector('.quest')?.textContent,sheet:X.sheet()};

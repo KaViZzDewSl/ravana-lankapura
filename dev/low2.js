@@ -1,0 +1,7 @@
+const V=G.V;await G.begin('free');for(let i=0;i<200&&G.mode!=='play';i++)await X.W(250);const S=G.stage.S,c=G.cam,gl=G.r.getContext(),b=new Uint8Array(4),o={};const med=L=>+L.sort((a,b)=>a-b)[L.length>>1].toFixed(1);const P=G.post,RR=P.render===X.RR?X.RR:X.RR;const fin=()=>gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);G.wx?.set?.('clear',1);G.wx.left=999;
+P.scale=LINES/Math.min(P.w,P.h);P.fit(1);G.res.fit=()=>{};G.res.frame=()=>{};
+for(const [n,x,z,a] of [['town',-452,0,1.57],['village',-250,95,.3],['meadow',-1500,300,.5],['jungle',-1040,-150,2.2]]){G.put(V(x,G.world.ground(x,900,z,1)+.1,z),a);G.cy=a;G.cp0=-.08;G.post.render=X.RR;await X.run(40,n);
+G.post.render=()=>{};const J=[];for(let i=0;i<40;i++){G.fade=G.fadeTo=0;const t=performance.now();G.frame(1/60);J.push(performance.now()-t);if(i%10===0)await X.W(1)}G.post.render=X.RR;
+G.r.info.autoReset=false;const A=[],C=[],F=[];let calls=0,tris=0;for(let i=0;i<21;i++){fin();G.r.info.reset();if(i&1)G.r.shadowMap.needsUpdate=true;let t=performance.now();P.first(S,c);calls=Math.max(calls,G.r.info.render.calls);tris=Math.max(tris,G.r.info.render.triangles);;C.push(performance.now()-t);fin();A.push(performance.now()-t);t=performance.now();P.done(c);fin();F.push(performance.now()-t);await X.W(2)}
+o[n]={js:med(J),jsMax:+Math.max(...J).toFixed(0),submit:+(C.reduce((a,b)=>a+b)/C.length).toFixed(1),world:+(A.reduce((a,b)=>a+b)/A.length).toFixed(1),post:med(F),calls,ktri:tris/1e3|0,people:G.fight.list.length,px:P.main.width+'x'+P.main.height}}
+return o

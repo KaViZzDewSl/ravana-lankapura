@@ -1,0 +1,7 @@
+const V=G.V;X.shots.length=0;if(G.mode!=='play'){await G.begin('free');for(let i=0;i<200&&G.mode!=='play';i++)await X.W(250)}await X.W(500);G.day=.4;G.clock=()=>{G.sunAt(G.day);return G.night=0};
+G.hero.set('free');G.put(V(-1500,G.world.ground(-1500,900,300,1)+.1,300),0);const aim=()=>{const T=G.wx.tw;return T?Math.atan2(T.x-G.hero.p.x,T.z-G.hero.p.z):.9};
+const time=async()=>{const gl=G.r.getContext(),px=new Uint8Array(4),a=[];for(let i=0;i<26;i++){const t=performance.now();G.post.render=X.RR;G.frame(1/30);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);a.push(performance.now()-t);if(i%5===0)await X.W(1)}a.splice(0,6);a.sort((p,q)=>p-q);return +a[a.length>>1].toFixed(1)};
+const R={};const S=(k,m,s)=>{G.wx.set(k,1);G.wx.left=999;G.wx.mi=m;G.wx.sd=s;G.wx.roll=0};
+for(const r of [1,2]){S('clear',0,0);await X.run(20);G.cy=.9;R['clear'+r]=await time();S('mist',1,0);await X.run(20);R['mist'+r]=await time();S('sand',0,1);await X.run(20);R['sand'+r]=await time();S('twist',0,0);await X.run(150,'whirl '+r,()=>{G.cy=aim();G.cp0=-.05});R['twist'+r]=await time();S('clear',0,0);await X.run(200)}
+S('mist',1,0);G.day=.03;await X.run(40,'mist',()=>{G.cy=1});S('sand',0,1);G.day=.4;await X.run(40,'sand',()=>{G.cy=1});G.day=.8;S('mist',1,0);G.clock=()=>{G.sunAt(G.day);return G.night=1};await X.run(40,'night mist',()=>{G.cy=1});S('sand',0,1);await X.run(40,'night sand',()=>{G.cy=1});
+return {R,err:G.r.getContext().getError(),bad:G.r.info.programs.filter(p=>p.diagnostics&&!p.diagnostics.runnable).length,sheet:X.sheet()}

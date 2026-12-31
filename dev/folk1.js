@@ -1,0 +1,7 @@
+const V=G.V,o={blink:[],jump:[]};X.shots.length=0;if(G.mode!=='play'){await G.begin('free');for(let i=0;i<200&&G.mode!=='play';i++)await X.W(250)}await X.W(500);const L=G.life.list,C=G.cam,q=V();
+const seen=v=>{q.copy(v.p).y+=1;q.project(C);return q.z<1&&Math.abs(q.x)<.9&&Math.abs(q.y)<.9};let was=new Map(),pos=new Map();
+const chk=n=>{for(const v of L){const d=Math.hypot(v.p.x-C.position.x,v.p.z-C.position.z),s=v.a.g.visible;if(was.get(v)&&!s&&seen(v)&&d<90)o.blink.push(n+' '+v.job+' '+d.toFixed(0));if(s&&pos.get(v)&&pos.get(v).distanceTo(v.a.g.position)>.5&&was.get(v))o.jump.push(n+' '+v.job+' '+pos.get(v).distanceTo(v.a.g.position).toFixed(1)+'@'+d.toFixed(0));was.set(v,s);pos.set(v,v.a.g.position.clone())}};
+const at=(x,z,yaw)=>{G.put(V(x,G.world.ground(x,G.land?1:90,z,1),z),yaw);was=new Map();pos=new Map()};
+const R=L.filter(v=>v.road);o.list=L.map(v=>v.job+(v.road?'*':'')+' '+v.p.x.toFixed(0)+','+v.p.z.toFixed(0)).join(' | ');
+for(const [n,D] of [['near',9],['mid',38],['far',72]]){const v=R.find(v=>v.job==='watch')||R[0];const a=v.yaw,x=v.p.x-Math.sin(a)*D,z=v.p.z-Math.cos(a)*D;at(x,z,Math.atan2(v.p.x-x,v.p.z-z));await X.run(30,null,()=>{});was=new Map();pos=new Map();await X.run(90,n+' '+v.job,()=>chk(n));o[n]=L.filter(v=>v.a.g.visible).length;G.fight.live=true;await X.run(30,n+' fight',()=>chk(n+' fight'));o[n+'F']=L.filter(v=>v.a.g.visible).length;G.fight.live=false;G.hero.safe.copy(G.hero.p)}
+return {o,sheet:X.sheet()}

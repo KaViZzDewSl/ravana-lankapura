@@ -1,0 +1,101 @@
+// Chapters two to five, told the way the villages of Lanka tell it: the king is great, and he still pays for one wrong choice.
+import { L, NAME, Q } from './words.js';
+Object.assign(NAME, { sp: ['සූර්පණඛා', 'Surpanakha'], mr: ['මාරීච', 'Maricha'], s: ['සීතා', 'Sita'], ra: ['රාම', 'Rama'], lk: ['ලක්ෂ්මණ', 'Lakshmana'], jt: ['ජටායු', 'Jatayu'], hn: ['හනුමාන්', 'Hanuman'], ij: ['ඉන්ද්‍රජිත්', 'Indrajit'], vb: ['විභීෂණ', 'Vibhishana'], kk: ['කුම්භකර්ණ', 'Kumbhakarna'] });
+L.e2 = ['r', 'උතුරේ ගිනි දැල්... එතන මොනවා හරි වෙලා.', 'Fires in the north... Something has happened there.'];
+export const TALE = {
+  // two: the burnt camp, the golden deer, Sita
+  a1: ['n', 'උතුරේ දැවුණේ සතුරු කඳවුරක් නෙවෙයි. ඒ රාවණගේ සහෝදරයා, ඛරගේ කඳවුරයි.', 'What burned in the north was no enemy camp. It was the camp of Khara, Ravana’s own brother.'],
+  a2: ['sp', 'අයියේ! ඛර මැරුණා. මුළු හමුදාවම එක දවසින් නැති වුණා.', 'Brother! Khara is dead. His whole army, gone in a single day.'],
+  a3: ['r', 'කවුද මේක කළේ, සූර්පණඛා?', 'Who did this, Surpanakha?'],
+  a4: ['sp', 'රාමයි ලක්ෂ්මණයි. වනගත වෙච්ච කුමාරයෝ දෙන්නෙක්. මගේ මූණ කැපුවෙත් ඔවුන්.', 'Rama and Lakshmana, two princes living in the forest. They are the ones who cut my face.'],
+  a5: ['m', 'යුද්ධයකින් මැරුණු අය ආපහු එන්නේ නෑ, දේවයන් වහන්ස.', 'War does not bring back the dead, my lord.'],
+  a6: ['r', 'මගේ සහෝදරියගේ කඳුළුවලට උත්තරයක් ඕනේ. රාමගේ ලොකුම වස්තුව සීතා.', 'My sister’s tears must have an answer. What Rama holds dearest is Sita.'],
+  b1: ['mr', 'රජතුමනි, රාමගේ ඊතලයක වේදනාව මම දන්නවා. මේ ගින්නට අත තියන්න එපා.', 'My king, I have felt Rama’s arrow once. Do not put your hand in this fire.'],
+  b2: ['r', 'රන් මුවෙක් වෙන්න, මාරීච. ඔවුන්ව ටික වෙලාවකට ඈත් කරන්න.', 'Become a golden deer, Maricha. Draw them away for a little while.'],
+  b3: ['mr', 'එහෙනම් මේ මගේ අන්තිම වෙස් මාරුවයි.', 'Then this will be my last disguise.'],
+  b4: ['mr', 'සීතා! ලක්ෂ්මණ! මාව බේරගන්න!', 'Sita! Lakshmana! Save me!'],
+  s1: ['s', 'පිළිගන්නවා, තාපසතුමනි. මගේ ස්වාමියා එන තුරු විවේක ගන්න.', 'Welcome, holy one. Please rest until my husband returns.'],
+  s2: ['r', 'මම තාපසයෙක් නෙවෙයි. මම රාවණ, ලංකාවේ රජ.', 'I am no hermit. I am Ravana, king of Lanka.'],
+  s3: ['s', 'රාම මාව හොයාගෙන එනවා. මුහුදකටවත් එයාව නවත්තන්න බෑ.', 'Rama will come for me. Not even an ocean will stop him.'],
+  s4: ['n', 'එදා රාවණ ගත්ත තීරණය, මුළු ලංකාපුරයේම ඉරණම වෙනස් කළා.', 'The choice Ravana made that day changed the fate of all Lankapura.'],
+  j1: ['jt', 'නවතින්න, රාවණ! මම වයසයි. ඒත් මේ අහසේ අසාධාරණයකට ඉඩ දෙන්නේ නෑ.', 'Stop, Ravana! I am old, but I will not let this wrong pass through my sky.'],
+  j2: ['r', 'පැත්තකට වෙන්න, ජටායු. මට ඔයාව මරන්න ඕන නෑ.', 'Move aside, Jatayu. I have no wish to kill you.'],
+  j3: ['jt', 'මගේ තටු කැඩුවත්, ඇත්ත බිමට වැටෙන්නේ නෑ. මම රාමට කියනවා.', 'You broke my wings, but the truth does not fall. I will tell Rama.'],
+  g1: ['r', 'මේ උයනේ කිසි කෙනෙක් ඔබට අතක්වත් තියන්නේ නෑ. ඒක මගේ පොරොන්දුවයි.', 'No one in this garden will lay a hand on you. You have my word.'],
+  g2: ['s', 'මාව ආපහු යවන්න. එතකොට ඔබේ නගරය බේරෙයි.', 'Send me back, and your city will be spared.'],
+  g3: ['m', 'ගැහැනියකගේ කඳුළු උඩ රාජ්‍යයක් හිටින්නේ නෑ, දේවයන් වහන්ස.', 'No kingdom stands on a woman’s tears, my lord.'],
+  g4: ['r', 'මම දැන් ආපහු හැරුණොත්, මගේ සහෝදරියට කවුද උත්තර දෙන්නේ?', 'If I turn back now, who will answer for my sister?'],
+  // three: Hanuman
+  h0: ['n', 'මාස ගාණකට පස්සේ, මුහුද උඩින් පැනලා ලංකාවට ආවේ එක වානරයෙක්.', 'Months later, one vanara leapt over the ocean and landed in Lanka.'],
+  h1: ['hn', 'ජය ශ්‍රී රාම! මේ තමයි ලංකාපුරය. දැන් සීතා දේවිය හොයාගන්න ඕනේ.', 'Victory to Rama! So this is Lankapura. Now I must find Lady Sita.'],
+  h2: ['hn', 'බය වෙන්න එපා, දේවියනි. මම හනුමාන්, රාමගේ පණිවිඩකාරයා. මේ එතුමාගේ මුද්ද.', 'Do not be afraid, my lady. I am Hanuman, Rama’s messenger. This is his ring.'],
+  h3: ['s', 'මේක එයාගේ මුද්ද! හනුමාන්, එයාට ඉක්මනට එන්න කියන්න.', 'It is his ring! Hanuman, tell him to come soon.'],
+  h4: ['hn', 'මගේ පිට උඩ නඟින්න, දේවියනි. මම දැන්ම ඔබව ගෙනියන්නම්.', 'Climb on my back, my lady. I can carry you home right now.'],
+  h5: ['s', 'නෑ, හනුමාන්. රාම ඇවිත් මාව එක්කගෙන යන්න ඕනේ. ඒක තමයි ගෞරවය.', 'No, Hanuman. Rama must come for me himself. That is the honourable way.'],
+  h6: ['hn', 'එහෙනම් රාවණට මතක හිටින පණිවිඩයක් තියලා යන්නම්!', 'Then I will leave Ravana a message he will remember!'],
+  i1: ['ij', 'මම ඉන්ද්‍රජිත්, රාවණගේ පුතා. වානරයෙකුට මේ උයන කඩන්න දෙන්නේ නෑ.', 'I am Indrajit, son of Ravana. No vanara will tear down this garden.'],
+  i2: ['ij', 'බ්‍රහ්මාස්ත්‍රයට යටත් වෙන්න!', 'Bow to the Brahmastra!'],
+  i3: ['hn', 'මේ අස්ත්‍රයට මම ගෞරව කරනවා. යමු, මට රජතුමාව හමුවෙන්න ඕනේ.', 'I honour this weapon. Come then, I wish to meet your king.'],
+  k1: ['hn', 'රාවණ රජතුමනි, සීතා දේවිය ආපහු දෙන්න. රාමගේ මිත්‍රත්වය ගන්න.', 'King Ravana, return Lady Sita, and take Rama’s friendship.'],
+  k2: ['vb', 'අයියේ, පණිවිඩකාරයෙක් මරන්න බෑ. ඒක ධර්මය නෙවෙයි.', 'Brother, a messenger must not be killed. It is against dharma.'],
+  k3: ['r', 'එහෙනම් ඔහුගේ වලිගයට ගිනි තියලා යවන්න.', 'Then set fire to his tail, and let him go.'],
+  k4: ['hn', 'ගින්න ඔබේ, රජතුමනි. ඒත් දැවෙන්නෙත් ඔබේ නගරයමයි!', 'The fire is yours, my king. But so is the city that will burn!'],
+  k5: ['n', 'එදා රෑ ලංකාපුරය දැවුණා. සීතා හිටපු අශෝක උයනට විතරක් ගින්න ආවේ නෑ.', 'That night Lankapura burned. Only the Ashoka grove, where Sita sat, was untouched.'],
+  // spoken while he plays: the sun stone, the way to India, the bridge, the jungles
+  u9: ['r', 'හිරු බලය මගේ ආයුධවලට එනවා. මේක අපේ දැනුමෙන් හදපු දෙයක්.', 'The sun flows into my weapons. We made this, with our own knowledge.'],
+  u1: ['r', 'මේ මුහුදෙන් එහා ඉන්දියාව. මගේ නංගිට කරපු දේට මම උත්තර අහනවා.', 'India lies beyond this sea. I will have an answer for what was done to my sister.'],
+  u2: ['r', 'කුණාටුවකට මාව නවත්තන්න බෑ.', 'No storm will turn me back.'],
+  u3: ['r', 'මම එයාට අතක්වත් තියන්නේ නෑ. ගෞරවයෙන් ලංකාවට එක්ක යනවා.', 'I will not lay a hand on her. She comes to Lanka with honour.'],
+  u4: ['ra', 'ලක්ෂ්මණ, පස්සට යන්න! මුහුද යටින් මොකක් හරි නැඟිටිනවා!', 'Lakshmana, stand back! Something is rising from under the sea!'],
+  u5: ['ra', 'හදවත් තුනක් දිලිසෙනවා. ඒවා ඔක්කොම කඩන්න ඕන!', 'Three hearts, burning in the dark. I have to break them all!'],
+  u6: ['ra', 'පාර ඇරිලා. ලංකාවට යමු.', 'The way is open. On to Lanka.'],
+  u7: ['lk', 'අයියේ, මේ කැලේ නිශ්ශබ්ද වැඩියි.', 'Brother, this jungle is far too quiet.'],
+  u8: ['ra', 'සීතා ඉන්නේ මේ කැලෙන් එහා. තව ටිකයි.', 'Sita is beyond this jungle. Only a little further.'],
+  // the night of Indrajit and the mountain of herbs
+  n1: ['n', 'කුම්භකර්ණ වැටුණු රෑ, ඉන්ද්‍රජිත් තාත්තාට පොරොන්දුවක් වුණා.', 'The night Kumbhakarna fell, Indrajit made his father a promise.'],
+  n2: ['ij', 'තාත්තේ, මේ රෑ මගේ. එයාලා මාව දකින්නේවත් නෑ.', 'Father, this night is mine. They will not even see me.'],
+  n3: ['ra', 'එයා වලාකුළු ඇතුළේ. අකුණු දිහා බලන්න.', 'He is inside the clouds. Watch the lightning.'],
+  n4: ['ij', 'මම රාවණගේ පුතා! මගේ නාග ඊතලවලින් කාටවත් බේරෙන්න බෑ!', 'I am the son of Ravana! No one escapes my serpent arrows!'],
+  n4b: ['ij', 'මේක ලංකාව වෙනුවෙන්!', 'This is for Lanka!'],
+  n5: ['ra', 'ලක්ෂ්මණ!', 'Lakshmana!'],
+  n6: ['ra', 'හනුමන්, උදේ වෙන්න කලින් ඖෂධ ඕන. ද්‍රෝණගිරි කන්දට යන්න.', 'Hanuman, we need the healing herbs before dawn. Go to the mountain of Dronagiri.'],
+  n7: ['hn', 'මොන පැළේද කියලා අඳුරගන්න බෑ. මම කන්දම ගේනවා!', 'I cannot tell which herb it is. I will bring the whole mountain!'],
+  n8: ['lk', 'අයියේ, මම නැඟිට්ටා.', 'Brother, I am awake.'],
+  n9: ['n', 'එදා රෑ වැටුණු කෑලි අදත් ලංකාවේ තියෙනවා: රිටිගල, දොළුකන්ද, රුමස්සල.', 'The pieces that fell that night still stand in Lanka: Ritigala, Dolukanda, Rumassala.'],
+  n10: ['r', 'මගේ පුතා තනියම හමුදාවක් නැවැත්තුවා. මුළු ලංකාවම එයා ගැන ආඩම්බරයි.', 'My son stopped an army alone. All of Lanka is proud of him.'],
+  // four: the bridge and the war
+  v1: ['vb', 'අයියේ, අන්තිම වතාවට කියනවා. සීතා දේවිය ආපහු යවන්න.', 'Brother, I say it one last time. Send Lady Sita home.'],
+  v2: ['r', 'එහෙනම් යන්න, විභීෂණ. රාම ළඟටම යන්න. ඒත් මම ඔයාගේ අයියා කියලා මතක තියාගන්න.', 'Then go, Vibhishana. Go to Rama. But remember that I am your brother.'],
+  v3: ['n', 'ගලෙන් ගල තියලා, වානරයෝ මුහුද උඩින් පාලමක් හැදුවා.', 'Stone upon stone, the vanaras built a bridge across the sea.'],
+  v4: ['c', 'දේවයන් වහන්ස! වානර හමුදාව උතුරු දොරටුවේ!', 'My king! The vanara army is at the north gate!'],
+  v5: ['r', 'ලංකාවේ වීරයිනි, මගේ පස්සෙන් එන්න!', 'Heroes of Lanka, follow me!'],
+  w4: ['kk', 'අයියේ, ඔයා කළේ වැරැද්දක්. ඒත් මම ඔයා වෙනුවෙන් සටන් කරනවා.', 'Brother, what you did was wrong. But I will still fight for you.'],
+  w5: ['n', 'කුම්භකර්ණ වැටුණා. ඊට පස්සේ ඉන්ද්‍රජිතුත් වැටුණා.', 'Kumbhakarna fell. And after him, Indrajit.'],
+  w6: ['m', 'අපේ පුතා දැන් නෑ. තව කී දෙනෙක් යවන්නද?', 'Our son is gone. How many more must go?'],
+  w7: ['r', 'දැන් යවන්න කවුරුත් නෑ. හෙට මම ම යනවා.', 'There is no one left to send. Tomorrow I go myself.'],
+  // five: the last duel
+  d1: ['ra', 'සීතාව ආපහු දෙන්න, රාවණ. තාමත් සාමයට ඉඩ තියෙනවා.', 'Give Sita back, Ravana. There is still room for peace.'],
+  d2: ['r', 'මම ලංකාවේ රජ. හිටගෙන මැරෙනවා මිසක්, මම දණ ගහන්නේ නෑ.', 'I am the king of Lanka. I will die on my feet before I kneel.'],
+  d3: ['ra', 'ලක්ෂ්මණ, එයා ළඟට යන්න. ලෝකයේ ලොකුම පඬිවරයෙක් මේ යන්නේ. එයාගෙන් ඉගෙනගන්න.', 'Lakshmana, go to him. The greatest scholar in the world is leaving us. Learn from him.'],
+  d4: ['lk', 'රජතුමනි, අපට මොනවද කියලා දෙන්නේ?', 'Great king, what would you teach us?'],
+  d5: ['r', 'හොඳ දෙයක් හෙටට කල් දාන්න එපා. නරක දෙයක් අද කරන්න එපා. මට ඒක තේරෙද්දී පරක්කු වැඩියි.', 'Never leave a good deed for tomorrow, and never do a wrong one today. I learned it too late.'],
+  // the duel as the villages tell it: he was not beaten face to face
+  x1: ['r', 'ඔබ පරාදයි, රාම. වැටුණු කෙනෙකුට මම කඩුව උස්සන්නේ නෑ.', 'You are beaten, Rama. I do not lift my sword against a fallen man.'],
+  x2: ['n', 'රාවණ හැරිලා යන්න ගියා. එයා ආපහු බැලුවේ නෑ.', 'Ravana turned and walked away. He did not look back.'],
+  x3: ['n', 'ලංකාවේ ගම්වල කියන්නේ මෙහෙමයි: ඒ ඊතලය ආවේ මූණට මූණ නෙවෙයි. පිටිපස්සෙන්.', 'In the villages of Lanka they tell it this way: that arrow did not come face to face. It came from behind.'],
+  z1: ['n', 'ඒ වචනත් එක්ක එයාට සිහිය නැති වුණා. හැමෝම හිතුවේ රජතුමා මැරුණා කියලා.', 'With those words he lost his senses. Everyone believed the king was dead.'],
+  z2: ['n', 'එදා රෑ, එයාගේ මිනිස්සු එයාව රහස් පාරකින් අරන් ගියා. සමහරු කියනවා ලංකෙගලට. සමහරු කියනවා සීගිරියට.', 'That night his people carried him away by a secret path. Some say to Lakegala. Some say to Sigiriya.'],
+  z3: ['n', 'එයා මැරිලා නෑ. ගල ඇතුළේ රහස් ගුහාවක, අදටත් නිදි.', 'He is not dead. In a hidden cave inside the rock, he is still sleeping.'],
+  z4: ['n', 'අවුරුදු දහස් ගාණක් ගියා. ලංකාව එයාව අමතක කළේ නෑ.', 'Thousands of years went by. Lanka did not forget him.'],
+  z5: ['n', 'ඒත් යම් දවසක...', 'But one day...'],
+  // the very start: who he was
+  p1: ['n', 'අවුරුදු දහස් ගාණකට කලින්, මේ දූපතට මහ රජෙක් හිටියා. එයාගේ නම රාවණ.', 'Thousands of years ago, this island had a great king. His name was Ravana.'],
+  p2: ['n', 'එයා වෙදෙක්. තරු කියවන පඬිවරයෙක්. සංගීතඥයෙක්. හිත් දහයක දැනුම එක මිනිහෙක්ට තිබුණා.', 'He was a healer, a reader of the stars, a musician. One man with the knowledge of ten minds.'],
+  p3: ['n', 'වැව් බැන්දා, නගර හැදුවා, මිනිස්සු සතුටින් ජීවත් වුණා.', 'He built great lakes and cities, and his people lived well.'],
+  p4: ['n', 'ලෝකය එයාට යක්ෂයෙක් කිව්වා. ලංකාව එයාට කිව්වේ රජතුමා කියලා.', 'The world called him a demon. Lanka called him king.'],
+};
+Object.assign(L, TALE);
+Object.assign(Q, { p2: ['රන් මුවා', 'The golden deer'], p3: ['හනුමාන්', 'Hanuman'], p4: ['ලංකා යුද්ධය', 'The war for Lanka'], p5: ['අන්තිම සටන', 'The last duel'], pz: ['රාවණගේ නින්ද', 'Ravana’s sleep'] });
+
+// before the first step: who Ravana was
+export const PROLOGUE = [['v3', 'p1', 1], ['v3', null, 1, ['රාවණ', 'Ravana'], { d: 2.6 }], ['23', 'p2', 2], ['20', 'p3', 1], ['22', 'p4', 2]];

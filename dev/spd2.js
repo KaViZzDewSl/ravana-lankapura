@@ -1,0 +1,6 @@
+const V=G.V;await G.begin('free');for(let i=0;i<200&&G.mode!=='play';i++)await X.W(250);const T=G.stage,S=T.S,c=G.cam,gl=G.r.getContext(),b=new Uint8Array(4);const med=L=>+L.sort((a,b)=>a-b)[L.length>>1].toFixed(1);G.post.render=X.RR;G.wx?.set?.('clear',1);
+G.put(V(-250,G.world.ground(-250,900,95,1)+.1,95),.3);G.cy=.3;G.cp0=-.08;await X.run(40);const N=T.near.map(p=>p.map(m=>m.count)),tri=T.near.map(p=>p.map(m=>m.geometry.index.count/3|0));
+const sh=T.near.flat(),cs=sh.map(m=>m.count);
+const K={all:()=>{},noGrass:()=>{T.gr.visible=false},noLeaf:()=>T.near.forEach(p=>p[1].visible=false),noBark:()=>T.near.forEach(p=>p[0].visible=false),noFar:()=>{T.imp.visible=false},noShrub:null,noShadow:()=>{G.r.shadowMap.autoUpdate=false}};delete K.noShrub;const R={};for(const k in K)R[k]=[];
+for(let i=0;i<17;i++)for(const k in K){K[k]();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);const t=performance.now();X.RR(S,c);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);if(i>2)R[k].push(performance.now()-t);T.gr.visible=true;T.imp.visible=true;T.near.flat().forEach(m=>m.visible=true);G.r.shadowMap.autoUpdate=true;await X.W(2)}
+const p=G.hero.p;return {N,tri,low:T.trees.filter(t=>t.low&&Math.hypot(t.x-p.x,t.z-p.z)<40).length,all:T.trees.length,R:Object.fromEntries(Object.entries(R).map(([k,L])=>[k,med(L)]))}

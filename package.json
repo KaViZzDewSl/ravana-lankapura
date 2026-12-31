@@ -1,0 +1,28 @@
+{
+  "name": "ravana-lankapura",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A 3D browser story game about King Ravana, told the Lankan way",
+  "homepage": "https://ravana-lankapura.pages.dev",
+  "author": "Yuwan Kavindu",
+  "license": "MIT",
+  "type": "module",
+  "keywords": [
+    "threejs",
+    "webgl",
+    "action-game",
+    "ramayana",
+    "sri-lanka",
+    "sinhala"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node serve.mjs"
+  },
+  "dependencies": {
+    "@fontsource/stick-no-bills": "^6.0.0",
+    "esbuild": "^0.28.2",
+    "peerjs": "^1.5.5",
+    "three": "^0.188.0"
+  }
+}

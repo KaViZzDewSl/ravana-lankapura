@@ -1,0 +1,37 @@
+{
+ "id": "/",
+ "name": "Ravana: Rise of Lankapura",
+ "short_name": "Ravana",
+ "description": "The king of Lankapura, his land and his last war.",
+ "start_url": "./",
+ "scope": "./",
+ "display": "fullscreen",
+ "display_override": [
+  "fullscreen",
+  "standalone"
+ ],
+ "orientation": "landscape",
+ "background_color": "#120806",
+ "theme_color": "#120806",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "p/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "p/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "p/icon-mask.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

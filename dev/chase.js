@@ -1,0 +1,9 @@
+// do they reach him wherever he stands? The king keeps still, each kind of enemy comes. Counts running on the spot, falls and getting nowhere
+const h=G.hero,F=G.fight,H=1/120,W=G.world,out=[];G.frame=()=>{};G.tick=()=>{};const c=G.SPOT.court;const pen=[c.x-34,c.x+28,13.4,28.4];
+const one=(name,hx,hz,hy,fx,fz,o={})=>{h.set('free');h.p.set(hx,W.ground(hx,hy,hz,2),hz);h.o.copy(h.p);h.v.set(0,0,0);h.on=true;h.hp=1e9;const y0=h.p.y;const L=G.foes((o.n||[0,1,2,3]).map((r,i)=>[r>3?(G.capt||G.men[5]):G.men[i],fx+i*1.5,h.p.y,fz+(i%2)*1.5,{rank:Math.min(r,3),...(r>3&&{boss:1}),...(o.pen&&{pen}),tame:0}]));F.start(L,{max:2});F.live=true;const S=L.map(()=>({near:null,spot:0,max:0,min:99}));let bad=0;for(let t=0;t<14;t+=H){G.now+=H;h.p.set(hx,y0,hz);h.v.set(0,0,0);h.hp=1e9;const w=L.map(e=>e.p.clone());F.step(H);L.forEach((e,i)=>{const s=S[i],go=Math.hypot(e.p.x-w[i].x,e.p.z-w[i].z)/H,leg=Math.hypot(e.v.x,e.v.z)*(e.go??1);if(e.st==='move'&&leg>1.5&&go<.4){s.spot+=H}if(s.near===null&&e.dist<(e.boss?3.2:6.5))s.near=+t.toFixed(1);s.min=Math.min(s.min,e.dist);if(!isFinite(e.p.y)||e.p.y<-8)bad++;if(!e.wasA&&e.st==='attack')s.hit=(s.hit||0)+1;e.wasA=e.st==='attack'})}
+out.push(name+' | '+L.map((e,i)=>`${S[i].near??'NEVER '+S[i].min.toFixed(1)} spot ${S[i].spot.toFixed(2)} hits ${S[i].hit||0}`).join(' ; ')+(bad?' BAD '+bad:''));F.live=false;F.list=[];};
+G.world&&0;const P=[-37.5,3];
+one('court inside',c.x-10,20,1,c.x+6,18,{pen:1});one('court boss',c.x-10,20,1,c.x+6,18,{pen:1,n:[4]});
+one('out of yard z6',c.x-6,6,1,c.x+4,18,{pen:1});one('out of yard far',c.x-50,4,1,c.x+4,18,{pen:1});one('out other side z34',c.x,34,1,c.x+4,18,{pen:1});one('boss out',c.x-50,4,1,c.x+4,18,{pen:1,n:[4]});
+one('plaza',P[0],P[1],170,P[0]+14,P[1],{});one('causeway',-452,0,1,-436,0,{});one('village',-238,152,30,-226,140,{});one('garden trees',-350,40,20,-332,44,{});one('garden 2',-200,-50,30,-184,-40,{});
+return out

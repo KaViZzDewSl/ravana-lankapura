@@ -1,0 +1,9 @@
+const H=G.hero,L=[];X.shots.length=0;let shots=0;
+const go=async(cp,max,f)=>{await X.start(cp);const k=X.k;let i=0,seen={};L.push(['cp',cp,G.who,H.wid,H.p.toArray().map(a=>a.toFixed(0)).join()]);let q0='';for(;i<max;i++){G.fade=G.fadeTo=0;H.hp=Math.max(H.hp,50);const s=f(i);const key=s||'';let shot=false;if(key&&!seen[key]){seen[key]=1;shot=true}const T=G.cur?.t?.[1];if(T!==q0){q0=T;L.push([(i/30).toFixed(0),T,H.p.toArray().map(a=>a.toFixed(0)).join()])}G.post.render=shot?X.RR:()=>{};G.frame(1/30);if(shot)X.snap(cp+' '+key);if(i%10===0)await X.W(1);if(G.ci!==k||G.mode!=='play')break;}L.push(['end',(i/30).toFixed(0),G.ci===k?'SAME':'next',G.mode]);};
+const to=(q,run=1)=>{const dx=q.x-H.p.x,dz=q.z-H.p.z,l=Math.hypot(dx,dz)||1;X.w.x=dx/l;X.w.z=dz/l;X.w.m=1;X.w.run=run;G.cy=Math.atan2(dx,dz);return l};
+if(window.PART===3){
+
+if(window.V30)await go(30,2600,i=>{const q=G.cur?.go;if(!q)return;const l=to(q);const d=q.y-H.p.y;G.cp0=Math.max(-1,Math.min(.8,Math.atan2(d,l)));if(H.st!=='soar'&&(l>60)&&i%12===0)H.press('jump');X.w.y=d>4?1:0;return i===60?'start':i===200?'flying':i===420?'storm':i===700?'later':i===1000?'far':''});
+await go(32,900,i=>{const q=G.cur?.go;if(!q)return;const l=to(q,0);if(l<4&&i%20===0){const o=G.life.offer();o?.f()}return i===3?'arrive':i===200?'walk':i===330?'near':''});
+}else for(const cp of [window.PART])await go(cp,window.MAXF||4200,i=>{const F=G.fight;G.cp0=.0;if(F.live){let b=null,s=1e9;for(const e of F.list)if(e.foe&&e.alive){const d=e.p.distanceTo(H.p);if(d<s){s=d;b=e}}if(i%450===0)L.push([(i/30)|0,G.marchAt?.i,H.st,H.wid,...F.list.map(e=>[e.st,Math.round(e.hp),e.p.distanceTo(H.p).toFixed(1),(e.p.y-H.p.y).toFixed(1)].join('/')),F.more]);if(b){to(b.p);X.w.m=0;if(i%9===0)H.press('atk')}return 'fight'+(G.boss?' boss':'')+(i>1500?' late':'')}const q=G.cur.go;if(q)to(q);if(H.st==='free'&&i%240===239)H.press('jump');return i===40?'start':i===200?'road':i===1500?'on the way':''});
+return {L,sheet:X.sheet()};

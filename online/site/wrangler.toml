@@ -1,0 +1,13 @@
+name = "ravana-lankapura"
+pages_build_output_dir = "../../dist"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "ROOM"
+class_name = "Room"
+script_name = "ravana-room"
+
+[[durable_objects.bindings]]
+name = "BOOK"
+class_name = "Book"
+script_name = "ravana-room"

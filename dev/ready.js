@@ -1,0 +1,1 @@
+for(let i=0;i<200&&!(window.G&&G.ready);i++)await new Promise(r=>setTimeout(r,400));document.querySelector('.intro')?.remove();G.film=null;if(G.mode!=='play')await G.begin('free');for(let i=0;i<60&&G.mode!=='play';i++)await new Promise(r=>setTimeout(r,250));await new Promise(r=>setTimeout(r,900));

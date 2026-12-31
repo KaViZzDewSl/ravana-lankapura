@@ -1,0 +1,3 @@
+// tells whether the source of the fixed shapes has changed since they were cooked
+import fs from 'fs'; import path from 'path'; import { createHash } from 'crypto'; const root = path.join(import.meta.dirname, '..');
+export const stamp = () => { const h = createHash('md5'); for (const f of ['src/arch.js', 'src/land.js', 'src/horse.js']) h.update(fs.readFileSync(path.join(root, f), 'utf8').replace(/\r/g, '')); const s = fs.readFileSync(path.join(root, 'src/scene.js'), 'utf8').replace(/\r/g, ''); for (const k of ['  rock() {', '  boulders() {', '  ground() {', '  farLand() {']) h.update(s.slice(s.indexOf(k), s.indexOf('\n', s.indexOf(k)))); return h.digest('hex'); };

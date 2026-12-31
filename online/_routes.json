@@ -1,0 +1,1 @@
+{ "version": 1, "include": ["/link", "/api/*", "/about/v/*", "/tv", "/tv/", "/pad", "/pad/", "/cast", "/cast/", "/p/intro.mp4", "/p/awake.mp4", "/m/*", "/v/*"], "exclude": ["/m/*.bin"] }

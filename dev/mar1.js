@@ -1,0 +1,5 @@
+const W=ms=>new Promise(r=>setTimeout(r,ms)),V=G.V;const X=window.X={RR:G.post.render.bind(G.post),w:{x:0,z:0,m:0,run:0,y:0},shots:[],W};G.tick=()=>{};G.bot=()=>X.w;
+X.snap=n=>{const c=document.createElement('canvas');c.width=640;c.height=360;c.getContext('2d').drawImage(G.r.domElement,0,0,640,360);X.shots.push([n,c])};
+X.run=async(n,s,f)=>{for(let i=0;i<n;i++){G.fade=G.fadeTo=0;const l=s&&i===n-1;G.post.render=l?X.RR:()=>{};const q=f?.(i);if(q)break;G.frame(1/30);if(l)X.snap(s);if(i%10===0)await W(1)}};
+X.sheet=()=>{const S=X.shots,c=document.createElement('canvas'),q=Math.ceil(S.length/3);c.width=1920;c.height=q*360;const x=c.getContext('2d');x.font='18px sans-serif';S.forEach(([k,s],i)=>{x.drawImage(s,i%3*640,(i/3|0)*360);x.fillStyle='#fff';x.fillText(k,i%3*640+8,(i/3|0)*360+20)});return c.toDataURL('image/jpeg',.85)};
+X.start=async cp=>{if(G.mode!=='play'){await G.begin('free');for(let i=0;i<120&&G.mode!=='play';i++)await W(250)}G.free=false;G.S=G.steps();const k=G.S.findIndex(s=>s.cp===cp);G.go(k);for(let i=0;i<200&&(G.ci!==k||!G.cur?.q);i++)await W(300);G.each0=G.each;X.k=k;await W(200)};

@@ -1,0 +1,3 @@
+const V=G.V;await G.begin('free');for(let i=0;i<200&&G.mode!=='play';i++)await X.W(250);const S=G.stage.S,c=G.cam,gl=G.r.getContext(),b=new Uint8Array(4),o={};const med=L=>+L.sort((a,b)=>a-b)[L.length>>1].toFixed(1);G.post.render=X.RR;G.wx?.set?.('clear',1);G.clock=()=>0;
+for(const [n,x,z,a] of [['meadow',-1500,300,.5],['jungle',-1040,-150,2.2],['palms',-250,95,.3],['forest',-2900,-900,2]]){G.put(V(x,G.world.ground(x,900,z,1)+.1,z),a);G.cy=a;G.cp0=-.08;await X.run(40,n);const L=[];for(let i=0;i<31;i++){gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);const t=performance.now();X.RR(S,c);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,b);L.push(performance.now()-t);await X.W(3)}o[n]=med(L.slice(4))+' min '+Math.min(...L.slice(4)).toFixed(1)}
+return o

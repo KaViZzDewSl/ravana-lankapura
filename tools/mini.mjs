@@ -1,0 +1,4 @@
+// The few sculpted shapes this game needs, taken out of the big file of them. node tools/mini.mjs
+import fs from 'fs'; const KEEP = ['mini', 'lionS']; const b = fs.readFileSync('dist/p/beasts.bin'), n = b.readUInt32LE(0), h = JSON.parse(b.slice(4, 4 + n)), pad = l => l + (-l & 3); let o = 0; const H = [], B = [];
+for (const q of h) { if (!KEEP.includes(q.n)) continue; const L = pad(q.v * 6) + pad(q.t * 6) + pad(q.v * 3) + pad(q.v * 3), c = Buffer.alloc(L); b.copy(c, 0, 4 + n + q.o, Math.min(b.length, 4 + n + q.o + L)); H.push({ ...q, o }); B.push(c); o += L; }
+let j = JSON.stringify(H); while (j.length % 4) j += ' '; const l = Buffer.alloc(4); l.writeUInt32LE(j.length); fs.writeFileSync('dist/p/mini.bin', Buffer.concat([l, Buffer.from(j), ...B])); console.log(H.map(q => q.n + ' ' + q.t).join(', '), fs.statSync('dist/p/mini.bin').size);

@@ -1,0 +1,5 @@
+const V=G.V,o={};X.shots.length=0;await G.begin('free');for(let i=0;i<200&&G.mode!=='play';i++)await X.W(250);await X.W(1500);const k=G.SPOT.dock,nan=()=>[G.cam.position,G.mon.g.position,G.fly?.p,G.fly?.v].map(p=>p&&p.toArray().map(v=>+v.toFixed(1)).join());
+for(const [n,at] of [['village',null],['far',[-2900,-900]]]){if(at){G.put(V(at[0],G.world.ground(at[0],900,at[1],1)+1,at[1]),1);await X.run(40,n+' start')}
+G.put(k.clone().add(V(3,.2,2)),0);await X.run(20,n+' dock');const of=G.life.offer();o[n]={offer:of?.t};if(!of)continue;const p=of.f();for(let i=0;i<30;i++){G.frame(1/30);await X.W(30)}await p;o[n].fade=[G.fade,G.fadeTo,G.busy,G.mode,!!G.fly];o[n].p=nan();for(let j=0;j<4;j++){await X.run(25,n+' fly '+j);}o[n].f2=[G.fade,G.fadeTo,G.mode,G.post.U.e.value,G.post.U.fade.value,GU.uSub.value];o[n].p2=nan();await X.run(300,n+' later');o[n].p3=nan();
+const q=G.offFly();for(let i=0;i<30;i++){G.frame(1/30);await X.W(30)}await q;await X.run(30,n+' off');o[n].off=[G.fade,G.mode,G.hero.st,G.hero.p.toArray().map(v=>v|0).join()]}
+return {o,sheet:X.sheet()}

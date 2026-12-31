@@ -1,0 +1,4 @@
+const V=G.V,I=G.r.info;I.autoReset=false;const m=()=>{I.reset();G.post.render=X.RR;G.fade=G.fadeTo=0;G.frame(1/60);const a=[I.render.calls,I.render.triangles/1e3|0];I.reset();G.frame(1/60);return a+' / '+[I.render.calls,I.render.triangles/1e3|0]};const o={};X.shots.length=0;
+G.marchAt={k:'a',i:3};await X.start(34);await X.run(40,'march new');o.new1=m();G.away1.free();G.away1.t=99;await X.run(2,'march before');o.old1=m();G.away1.t=0;
+await X.start(33);await X.run(130,'sea new');o.sea=m();G.away1.free();G.away1.t=99;await X.run(1,'sea before');o.seaOld=m();G.away1.t=0;
+G.clean();G.as('r');G.free=true;G.mode='play';G.put(V(-1000,30,60),1.5);G.cy=1.5;G.cp0=.05;await X.run(90,'1 km new');o.k1=m();G.away1.free();G.away1.t=99;await X.run(1,'1 km before');o.k1o=m();return {o,off:G.away1.off.size,sheet:X.sheet()};

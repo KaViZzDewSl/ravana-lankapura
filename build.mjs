@@ -1,0 +1,8 @@
+import { build, transform } from 'esbuild'; import fs from 'fs';
+await build({ entryPoints: ['src/main.js'], bundle: true, minify: !process.argv.includes('--raw'), define: { __VER__: JSON.stringify(String(Date.now())) }, target: 'chrome68', banner: { js: 'window.globalThis||(window.globalThis=window);' }, outfile: 'dist/game.js', logLevel: 'warning', legalComments: 'none' });
+// browsers of older TVs know less, so the page is written the way they read it
+const css = (await transform(fs.readFileSync('src/ui.css', 'utf8').replace(/(?<![\w.-])(\d*\.?\d+)vh\b/g, (m, n, i, s) => /--H,$/.test(s.slice(i - 4, i)) ? m : `calc(var(--vh,1vh)*${n})`), { loader: 'css', target: ['chrome68', 'safari15'], minifySyntax: true })).code; const f = 'node_modules/@fontsource/stick-no-bills/files/stick-no-bills-', R = { sinhala: 'U+0964-0965,U+0D81-0DF4,U+1CF2,U+200C-200D,U+25CC,U+111E1-111F4', latin: 'U+0000-00FF,U+2000-206F,U+2190-2193' };
+const fonts = [500, 700, 800].flatMap(w => Object.keys(R).map(s => `@font-face{font-family:"Stick No Bills";font-weight:${w};font-display:block;unicode-range:${R[s]};src:url(data:font/woff2;base64,${fs.readFileSync(f + s + '-' + w + '-normal.woff2').toString('base64')}) format("woff2")}`)).join('');
+fs.writeFileSync('dist/index.html', fs.readFileSync('src/index.html', 'utf8').replace('/*CSS*/', () => fonts + css));
+console.log('built', (fs.statSync('dist/game.js').size / 1024 | 0) + ' KB');
+{ const { stamp } = await import('./tools/stamp.mjs'); if (!fs.existsSync('tools/world.stamp') || fs.readFileSync('tools/world.stamp', 'utf8') !== stamp()) console.log('NOTE: the fixed shapes have changed. Start the dev server and run: node tools/cook.mjs'); }

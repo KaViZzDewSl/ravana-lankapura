@@ -1,0 +1,7 @@
+// the run seen from the side and from behind, then standing still with a close look at the feet
+const h=G.hero;G.tick=()=>{};G.meter=()=>{};G.gen.set(0);G.wx.set('clear',1);G.wx.left=99;const c=document.createElement('canvas'),cw=320,ch=400;c.width=cw*6;c.height=ch*3;const x=c.getContext('2d');const S2=G.set2.bind(G);let C;G.set2=(d,k,f,l)=>{if(C){const q=C(h.p);k.position.set(q[0],q[1],q[2]);k.lookAt(q[3],q[4],q[5]);k.fov=q[6];k.updateProjectionMatrix();k.updateMatrixWorld()}S2(d,k,f,l)};
+const real=G.post.render,B=G.r.domElement;const shot=(i,j)=>{const a=B.height*cw/ch;x.drawImage(B,(B.width-a)/2,0,a,B.height,i*cw,j*ch,cw,ch)};G.put(G.V(-440,0,0),1.57);G.bot=()=>({x:1,z:0,m:1,run:1,y:0});
+C=p=>[p.x+.6,p.y+1.1,p.z+3.1,p.x+.1,p.y+.98,p.z,42];G.post.render=()=>{};for(let i=0;i<34;i++){G.fade=G.fadeTo=0;G.frame(1/30)}G.post.render=real;for(let i=0;i<6;i++){G.post.render=()=>{};G.frame(1/30);G.post.render=real;G.frame(1/30);shot(i,0)}
+C=p=>[p.x-3.2,p.y+1.5,p.z+.5,p.x,p.y+1.05,p.z,42];for(let i=0;i<4;i++){G.post.render=()=>{};G.frame(1/30);G.frame(1/30);G.post.render=real;G.frame(1/30);shot(i,1)}
+G.bot=()=>({x:0,z:0,m:0,run:0,y:0});C=null;G.post.render=()=>{};for(let i=0;i<50;i++)G.frame(1/20);G.post.render=real;C=p=>[p.x-2.2,p.y+.8,p.z+.6,p.x,p.y+.2,p.z,40];G.frame(1/30);shot(4,1);C=p=>[p.x+2.2,p.y+.8,p.z+.6,p.x,p.y+.2,p.z,40];G.frame(1/30);shot(5,1);
+C=null;for(let k=0;k<2;k++){G.gen.set(k);for(let i=0;i<4;i++)G.frame(1/20);x.drawImage(B,k*cw*3,2*ch,cw*3,ch)}G.set2=S2;return{sheet:c.toDataURL('image/jpeg',.9),st:h.st}

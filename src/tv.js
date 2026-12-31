@@ -1,0 +1,20 @@
+// The TV's side: shows how to join, listens to the phone, and tells it what is happening on the screen.
+import { Link, Remote, online } from './link.js'; import { tx } from './words.js'; import * as Snd from './snd.js';
+const W = { a: ['Phone එක gamepad එක කරගන්න', 'Make your phone the gamepad'], b: ['Phone එකෙන්', 'On the phone, open'], num: ['TV අංකය', 'TV number'], c: ['open කරලා සැකසුම් → TV තෝරන්න', 'then Settings → TV'], on: ['Phone එක සම්බන්ධයි', 'Phone connected'], off: ['Phone එකේ සම්බන්ධය නැති වුණා', 'The phone has lost the connection'], snd: ['ශබ්දය එන්න TV remote එකේ OK ඔබන්න', 'Press OK on the TV remote to turn the sound on'] };
+// ?cast: this page is the game itself, running behind the gamepad of a phone, and a TV shows it
+export const isCast = /[?&]cast(&|$)/.test(location.search) && parent !== window && !!parent.CAST;
+export const isTV = isCast || /\/tv\/?$/.test(location.pathname) || /Web0S|Tizen|SMART-?TV|SmartTV|BRAVIA|GoogleTV|Android TV|AFT[A-Z]|CrKey|HbbTV|NetCast|VIDAA/i.test(navigator.userAgent);
+export class TV {
+  constructor(g) { this.g = g; this.R = new Remote(g.input); g.input.remote = this.R; const e = this.el = document.createElement('div'); e.className = 'tvc'; g.ui.cover.append(e); this.t = document.createElement('div'); this.t.className = 'tvt off'; g.ui.root.append(this.t); let c = ''; try { c = sessionStorage.getItem('tv') || ''; } catch { }
+    this.link = new Link('tv', { hi: o => { this.host = /^(localhost|127\.|\[::1)/.test(location.host) && o.ips[0] ? o.ips[0] + ':' + o.port : location.host; this.draw(); }, code: o => { try { sessionStorage.setItem('tv', o.code); } catch { } this.draw(); }, pad: () => { this.R.reset(); this.has = 1; this.last = ''; this.toast(W.on); this.draw(); g.input.dev = 'tv'; }, cast: () => { /* the phone wants to do all the work itself: start again as a plain screen, with nothing else loaded */ location.replace(location.pathname + location.search + (location.search ? '&' : '?') + 'screen'); }, gone: () => this.lost(), down: () => this.has && this.lost(), bin: b => this.R.put(b), save: o => g.fromPhone(o.d) }, c); this.draw();
+    // a page may only make sound after somebody has touched the TV itself once
+    const go = () => { Snd.start(); document.documentElement.requestFullscreen?.()?.catch?.(() => { }); this.draw(); setTimeout(() => this.draw(), 400); }; addEventListener('keydown', go, { once: true, capture: true }); addEventListener('pointerdown', go, { once: true, capture: true });
+    const v = document.createElement('video'); v.muted = v.loop = v.playsInline = true; v.src = 'p/awake.mp4'; v.style.cssText = 'position:fixed;right:0;bottom:0;width:2px;height:2px;opacity:.02;pointer-events:none'; document.body.append(v); v.play().catch(() => { }); }
+  draw() { const s = Snd.live?.() ? '' : `<small>${tx(W.snd)}</small>`; this.el.innerHTML = this.has ? `<b>${tx(W.on)}</b>${s}` : `<b>${tx(W.a)}</b><p>${tx(W.b)} <i></i> ${tx(W.c)}</p>${online && this.link?.code ? `<p>${tx(W.num)} <i>${this.link.code}</i></p>` : ''}${s}`; const i = this.el.querySelector('i'); if (i) i.textContent = this.host || location.host; }
+  toast(t) { this.t.textContent = tx(t); this.t.classList.remove('off'); clearTimeout(this.tt); this.tt = setTimeout(() => this.t.classList.add('off'), 2600); }
+  lost() { this.has = 0; this.R.reset(); this.toast(W.off); this.draw(); if (this.g.mode === 'play') this.g.pause(); }
+  // once a frame: what the phone should show
+  tick() { this.R.watch(); if (!this.has) return; const g = this.g, r = g.nav.root(), m = r === 'opt' ? 'opt' : r === 'map' ? 'map' : r ? 'menu' : g.mode === 'comic' || g.mode === 'cine' || !g.ready ? 'film' : 'play', o = { t: 's', m, act: +g.ui.touch.classList.contains('has'), full: +g.ui.touch.classList.contains('full') }, k = JSON.stringify(o); if (k === this.last) return; const was = this.last && JSON.parse(this.last).m; this.last = k; if (was === m) delete o.m; this.link.send(o); }
+  shake(k) { if (this.has) this.link.send({ t: 'r', k: +k.toFixed(2) }); }
+  save(d) { if (this.has) this.link.send({ t: 'save', d }); }
+}

@@ -1,0 +1,4 @@
+const h=G.host,L=[];X.shots.length=0;await X.run(8);X.snap('ranks');h.charge();await X.run(90);X.snap('3 s');await X.run(120);X.snap('7 s');
+let t=performance.now();for(let i=0;i<30;i++)h.step(1/60);L.push(['step ms',((performance.now()-t)/30).toFixed(2)]);t=performance.now();for(let i=0;i<30;i++)h.draw(G.cam);L.push(['draw ms',((performance.now()-t)/30).toFixed(2)]);
+const n=h.blow(G.hero.p,12,1.3);await X.run(8);X.snap('blow '+n);await X.run(60);X.snap('after');await X.run(300);X.snap('19 s');
+{const q=G.R.g;G.host.near(G.hero.p.x,G.hero.p.z,60,()=>0);let b=0;for(let i=0;i<h.N;i++)if(h.st[i]===3){b=i}X.put(h.x[b]+3,h.z[b],-1.57);await X.run(5);X.snap('dead')}const c=[0,0,0,0,0];for(const s of h.st)c[s]++;L.push(c,h.left,h.own,h.packs.map(s=>s.map(k=>k.map(p=>p.n))));const I=G.r.info;I.autoReset=false;I.reset();G.post.render=X.RR;G.frame(1/30);L.push(I.render.calls,I.render.triangles);I.autoReset=true;return {L,sheet:X.sheet()};

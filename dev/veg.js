@@ -1,0 +1,3 @@
+const V=G.V;X.shots.length=0;if(G.mode!=='play'){await G.begin('free');for(let i=0;i<200&&G.mode!=='play';i++)await X.W(250)}await X.W(500);G.wx?.set?.('clear',1);
+for(const [n,x,z,yaw,p] of [['village',null,null,1.2,-.12],['forest edge',-560,60,.4,-.1],['jungle',-1040,-150,2.2,-.05],['garden',-330,30,1.2,-.15],['meadow',-1500,300,.5,-.18],['palms',-250,95,.3,.05]]){const s=G.hero.safe;if(x!==null)G.put(V(x,G.world.ground(x,90,z,1),z),yaw);else{G.cy=yaw}G.hero.set('free');await X.run(70,null,()=>{G.cp0=p});await X.run(3,n,()=>{G.cp0=p})}
+return {tr:G.post.tris,calls:G.post.calls,q:G.q.lv,sheet:X.sheet()}

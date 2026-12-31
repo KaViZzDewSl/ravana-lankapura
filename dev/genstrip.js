@@ -1,0 +1,4 @@
+// frame generation under stress: he sprints while the camera turns, few real pictures. window.OLD = an older shader to compare
+const h=G.hero;G.tick=()=>{};G.meter=()=>{};G.wx.set('clear',1);G.wx.left=99;G.set.gen=1;G.gen.set(1);const F=G.gen.m.fragmentShader;const c=document.createElement('canvas'),cw=480,ch=221;c.width=cw*4;c.height=ch*4;const x=c.getContext('2d');
+let b=0;for(const o of [window.OLD,F]){if(!o)continue;G.gen.m.fragmentShader=o;G.gen.m.needsUpdate=true;G.gen.fresh();G.put(G.V(-300,0,19),-1.57);G.bot=()=>({x:Math.sin(G.cy+(window.SIDE||.5)),z:Math.cos(G.cy+(window.SIDE||.5)),m:1,run:1,y:0});for(let i=0;i<22;i++){G.cy+=.045;G.idle=0;G.fade=G.fadeTo=0;G.frame(1/18);if(i>=14){const k=i-14;x.drawImage(G.r.domElement,(k%4)*cw,(b*2+(k>>2))*ch,cw,ch)}}b++}
+return{sheet:c.toDataURL('image/jpeg',.88),on:G.gen.on,err:G.r.getContext().getError()}

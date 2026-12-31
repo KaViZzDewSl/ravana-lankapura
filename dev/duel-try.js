@@ -1,0 +1,11 @@
+G.free=false;G.S=G.steps();const i=G.S.findIndex(s=>s.cp===28);G.set.tips=1;G.go(i);for(let k=0;k<400&&!(G.duel);k++)await new Promise(r=>setTimeout(r,150));
+const h=G.hero,log=[],shots=[],V=G.V;let last='',T=0;const w={x:0,z:0,m:0,run:1,y:0,block:0,down:0,up:0,dn:0};G.bot=()=>w;const seen={};
+const snap=k=>{const c=document.createElement('canvas');c.width=640;c.height=360;c.getContext('2d').drawImage(G.r.domElement,0,0,640,360);shots.push([k,c])};
+const RR=G.post.render.bind(G.post),t0=performance.now();let ended=0,cc=0;
+for(let n=0;n<12000&&performance.now()-t0<72000&&ended<150;n++){if(n%40===0)await new Promise(r=>setTimeout(r,1));const D=G.duel,S=D?D.st:'ground',F=G.fight.focus||{p:G.rama.g.position},d=V(F.p.x-h.p.x,F.p.y-h.p.y,F.p.z-h.p.z),l=d.length()||1;if(!G.boss)ended++;
+ if(S==='ground'||/^(one|grab)/.test(S)){const L=Math.hypot(d.x,d.z)||1;w.x=d.x/L;w.z=d.z/L;w.m=L>2?1:0;w.block=0;w.up=0;w.run=L>5?1:0;if(F.st==='attack'&&F.wn&&n%5===0)h.press('parry');else if(n%8===0)h.press('atk');if(window.FAST&&F.hp>80&&F.a===G.rama)F.hp-=2.5;if(D?.offer())D.offer().f();}
+ else{G.cy=Math.atan2(d.x,d.z);G.cp0=Math.asin(Math.max(-.95,Math.min(.6,d.y/l)));const go=/tired/.test(S)||l>48;w.x=d.x/Math.hypot(d.x,d.z);w.z=d.z/Math.hypot(d.x,d.z);w.m=go&&l>8?1:0;if(window.FAST&&G.boss&&F.big&&n%4===0)F.take(14);w.up=/tired/.test(S)&&d.y>0?1:0;if(n%6===0)h.press('atk');if(/charge/.test(S)&&l<22&&n%20===0)h.press('roll');}
+ const k=S+'/'+h.st+(D?'':' '+F.st),q=S+(/^(carry|slam)/.test(S)?(cc++/30|0):'');const want=(seen[q]=(seen[q]||0)+1)===(/^(carry|slam)/.test(S)?1:14)||S==='ground'&&(seen[q]%110===0);if(k!==last&&log.length<90&&!/^(one|ground)/.test(k))log.push(T.toFixed(1)+' '+k+' hp'+(G.boss?.hp|0)+' me'+(h.hp|0));last=k;
+ if(want&&shots.length<20)window.PEND=5;const draw=window.PEND===1;if(window.PEND)window.PEND--;G.post.render=draw?RR:()=>{};G.fade=G.fadeTo=0;G.frame(1/30);T+=1/30;if(draw)snap(k+' '+T.toFixed(0)+'s');}
+G.post.render=RR;const c=document.createElement('canvas'),q=Math.ceil(shots.length/4);c.width=1920;c.height=q*270||10;const x=c.getContext('2d');x.font='15px sans-serif';shots.forEach(([k,s],i)=>{x.drawImage(s,i%4*480,(i/4|0)*270,480,270);x.fillStyle='#fff';x.fillText(k,i%4*480+8,(i/4|0)*270+18)});
+return{sheet:c.toDataURL('image/jpeg',.88),T,boss:G.boss?.hp,ci:G.ci,mode:G.mode,log};

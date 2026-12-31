@@ -1,0 +1,7 @@
+const V=G.V,o={};X.shots.length=0;const h=()=>G.hero;
+const loop=async(max,every,f,name)=>{for(let i=0;i<max;i++){const l=i%every===every-1;G.post.render=l?X.RR:()=>{};G.fade=G.fadeTo=0;h().hp=h().chip=100;if(f&&f(i)===false)break;G.frame(1/30);if(l)X.snap(name+' '+(i/30|0)+'s '+(G.cur?.cp));if(i%10===0)await X.W(1)}};
+if(PART===1){await X.start(40);let hits=0;const i0=G.ci;G.bot=()=>({x:Math.sin(G.now*1.3),z:Math.cos(G.now*1.3),m:1,run:1});await loop(3600,150,i=>{if(G.ci!==i0)return false;if(i%14===0)for(const f of G.fight.list||[])if(f.alive){f.hp-=f.boss?14:20;hits++}},'ni');o.done=G.ci-i0;o.t=G.now;o.mode=G.mode}
+else{await X.start(41);const i0=G.ci,A=G.hero;let n=0,t0=G.now;const go=G.cur.go;await X.run(10,'camp');A.p.y+=30;A.set('soar');A.on=false;const st=[];
+G.bot=()=>{const g=G.cur?.go;if(!g)return{x:0,z:0,m:0};const x=g.x-A.p.x,z=g.z-A.p.z,d=Math.hypot(x,z)||1;const up=A.p.y<(d>150?430:g.y+3),dn=d<60&&A.p.y>g.y+6;return{x:x/d,z:z/d,m:d>4?1:0,run:d>40?1:0,up,dn,jump:up}};
+await loop(9000,420,i=>{if(G.ci!==i0)return false;const of=G.duel?.offer?.();if(of&&!o.took){o.took=G.now-t0;of.f()}if(A.st!=='soar'&&!o.took&&A.p.y<350&&i%30===0){A.p.y+=2;A.set('soar')}if(o.took&&A.st!=='soar'&&i%30===0&&A.p.distanceTo(V(-1440,A.p.y,90))>40){A.p.y+=3;A.set('soar')}if(i%300===0)st.push([A.p.x|0,A.p.y|0,A.p.z|0,A.st,+A.v.length().toFixed(0)].join())},'mt');o.done=G.ci-i0;o.t=G.now-t0;o.st=st.slice(0,30)}
+G.bot=null;return {o,sheet:X.sheet()}

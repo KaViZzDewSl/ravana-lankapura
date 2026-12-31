@@ -1,0 +1,8 @@
+// can an ordinary player beat every rank with bare hands? A clumsy bot fights: reacts late, blocks some blows, strikes when he can.
+const h=G.hero,F=G.fight,H=1/120,V=G.V,out=[];G.frame=()=>{};const c=G.SPOT?.court||{x:-300,z:20};
+const run=(ranks,skill,cap=150)=>{const pen=[c.x-34,c.x+28,13.4,28.4];h.p.set(c.x,G.world.ground(c.x,2,20,2),20);h.o.copy(h.p);h.set('free');h.on=true;h.v.set(0,0,0);h.hp=100;h.pr=0;h.equip?.('fist');const L=G.foes(ranks.map((r,i)=>[G.men[i],c.x+7+i%2*3,0,16+i*2.6,{rank:r,pen}]));F.start?F.start(L):F.begin?.(L);if(!F.live)F.live=1;let t=0,low=100,deaths=0;const seen=new Map();
+while(t<cap){t+=H;G.now+=H;const e=F.list.filter(e=>e.alive).sort((a,b)=>a.p.distanceTo(h.p)-b.p.distanceTo(h.p))[0];if(!e)break;const dx=e.p.x-h.p.x,dz=e.p.z-h.p.z,d=Math.hypot(dx,dz)||1;let I={x:dx/d,z:dz/d,m:d>1.7?1:0,run:d>6,y:0};for(const q of F.list)if(q.alive&&q.st==='attack'&&seen.get(q)!==q.atkN){}
+for(const q of F.list){if(!q.alive)continue;if(q.st==='attack'){q.bt=(q.bt||0)+H;if(!q.bd&&q.did){q.bd=1;if(Math.random()<skill)h.press(Math.random()<.7?'parry':'roll')}}else{q.bt=0;q.bd=0}}
+if(d<2.2&&Math.random()<H*3.2)h.press(e.arm&&Math.random()<.5?'hv':'atk');if(h.pr>=100&&Math.random()<H)h.press('sup');if(e.exposed?.(h)&&d<2.2&&Math.random()<H*4)h.press('atk');h.step(H,I);F.step(H);low=Math.min(low,h.hp);if(h.hp<=0){deaths=1;break}}
+const left=F.list.filter(e=>e.alive).length;F.stop?.();F.live=0;F.list.length=0;return{ranks:ranks.join(''),skill,won:left===0,left,died:deaths,sec:+t.toFixed(0),low:+low.toFixed(0)}};
+for(const [r,s] of window.FT||[[[0],.3],[[0,0,0],.3],[[1,1],.4],[[2,1],.5],[[3],.5],[[3,2,1],.5]])out.push(run(r,s));return out
